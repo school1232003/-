@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра-тапалка</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .game-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Стили для картинки-кнопки */
+        #tap-image {
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: transform 0.1s;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        #tap-image:active {
+            transform: scale(0.95);
+        }
+
+        .upgrades button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reset-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cost {
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Игра-тапалка!</h1>
+        <p>Очки: <span id="score">0</span></p>
+        <!-- Заменяем кнопку на картинку -->
+        <img id="tap-image" src="https://via.placeholder.com/200x200/4CAF50/FFFFFF?text=ТАП!" alt="ТАП!">
+        <p>Ускорение: x<span id="multiplier">1</span></p>
+        <div class="upgrades">
+            <button id="buy-multiplier">Купить ускорение</button>
+            <p class="cost">Стоимость: <span id="current-cost">10</span> очков</p>
+            <!-- Кнопка сброса -->
+            <button class="reset-button" id="reset-button">Сбросить игру</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let multiplier = 1;
+        const baseCost = 10; // Базовая стоимость
+        const costMultiplier = 1.5; // Множитель роста стоимости
+        let currentCost = baseCost; // Текущая стоимость улучшения
+
+        const scoreElement = document.getElementById('score');
+        const multiplierElement = document.getElementById('multiplier');
+        // Получаем элемент картинки вместо кнопки
+        const tapImage = document.getElementById('tap-image');
+        const buyMultiplierButton = document.getElementById('buy-multiplier');
+        const currentCostElement = document.getElementById('current-cost');
+        const resetButton = document.getElementById('reset-button');
+
+        // Обработка тапа по картинке
+        tapImage.addEventListener('click', () => {
+            score += multiplier;
+            updateDisplay();
+        });
+
+        // Покупка ускорения с растущей стоимостью
+        buyMultiplierButton.addEventListener('click', () => {
+            if (score >= currentCost) {
+                score -= currentCost;
+                multiplier++;
+                // Увеличиваем стоимость следующего улучшения
+                currentCost = Math.round(currentCost * costMultiplier);
+                updateDisplay();
+            } else {
+                alert('Недостаточно очков!');
+            }
+        });
+
+        // Сброс игры к начальному состоянию
+        resetButton.addEventListener('click', () => {
+            if (confirm('Вы уверены, что хотите сбросить игру? Все прогресс будет потерян!')) {
+                score = 0;
+                multiplier = 1;
+                currentCost = baseCost;
+                updateDisplay();
+            }
+        });
+
+        // Обновление отображения
+        function updateDisplay() {
+            scoreElement.textContent = score;
+            multiplierElement.textContent = multiplier;
+            currentCostElement.textContent = currentCost;
+        }
+
+        // Инициализация
+        updateDisplay();
+    </script>
+</body>
+</html>
